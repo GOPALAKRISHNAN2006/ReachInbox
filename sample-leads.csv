@@ -1,0 +1,17 @@
+email,name,company
+john.doe@example.com,John Doe,Example Inc
+jane.smith@example.com,Jane Smith,TechCorp
+bob.johnson@example.com,Bob Johnson,Innovate LLC
+test1@example.com,Test 1,Test
+test2@example.com,Test 2,Test
+test3@example.com,Test 3,Test
+test4@example.com,Test 4,Test
+test5@example.com,Test 5,Test
+test6@example.com,Test 6,Test
+test7@example.com,Test 7,Test
+test8@example.com,Test 8,Test
+test9@example.com,Test 9,Test
+test10@example.com,Test 10,Test
+invalid-email-no-at-sign,Invalid,Error
+another.invalid@com,Invalid 2,Error
+john.doe@example.com,Duplicate John,Example Inc
