@@ -125,8 +125,11 @@ export default function DashboardLayout() {
       {/* Sidebar */}
       <aside className="w-64 flex-shrink-0 border-r border-gray-100 flex flex-col bg-white">
         {/* Logo */}
-        <div className="h-16 flex items-center px-6">
-          <h1 className="text-2xl font-black tracking-tight text-gray-900">ONB</h1>
+        <div className="h-16 flex items-center px-6 gap-2">
+          <div className="w-8 h-8 rounded-lg bg-[#0F9D58] flex items-center justify-center text-white font-bold text-lg shadow-sm">
+            R
+          </div>
+          <h1 className="text-xl font-bold tracking-tight text-gray-900">ReachInbox</h1>
         </div>
 
         {/* User Profile Dropdown Simulator */}
@@ -200,6 +203,23 @@ export default function DashboardLayout() {
             </div>
             <span className="text-xs text-gray-500">{sentData?.total ?? 0}</span>
           </NavLink>
+
+          <p className="px-3 text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 mt-6">
+            MONITORING
+          </p>
+          <a
+            href="http://localhost:5001/admin/queues"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"
+          >
+            <div className="flex items-center">
+              <svg className="mr-3 flex-shrink-0 h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 002 2h2a2 2 0 002-2z" />
+              </svg>
+              Queue Dashboard
+            </div>
+          </a>
         </nav>
       </aside>
 

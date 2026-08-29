@@ -4,13 +4,13 @@ import { prisma } from './services/db.service';
 import { redisClient } from './services/redis.service';
 import { initWorker } from './workers/email.worker';
 
-const PORT = CONFIG.PORT || 5000;
+const PORT = CONFIG.PORT || 5001;
 
 async function startServer() {
   try {
     // 1. Connect to DB
     await prisma.$connect();
-    console.log('✅ Connected to MySQL Database');
+    console.log('✅ Connected to PostgreSQL Database');
 
     // 2. Connect to Redis (ioredis connects automatically, but we can ping to verify)
     await redisClient.ping();

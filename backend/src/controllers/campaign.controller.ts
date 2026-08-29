@@ -6,10 +6,25 @@ import { logger } from '../utils/logger';
 export class CampaignController {
   async create(req: Request, res: Response, next: NextFunction) {
     try {
+      console.log('--- Incoming Create Campaign Request ---');
+      console.log('req.body:', req.body);
+      console.log('req.files:', req.files);
+      console.log('req.headers["content-type"]:', req.headers['content-type']);
+      
       const userId = (req.user as any).id;
 
-      const parsed = CreateCampaignSchema.safeParse(req.body);
+      const body = { ...req.body };
+      if (typeof body.leads === 'string') {
+        try {
+          body.leads = JSON.parse(body.leads);
+        } catch (e) {
+          // Ignore, zod will catch it
+        }
+      }
+
+      const parsed = CreateCampaignSchema.safeParse(body);
       if (!parsed.success) {
+        console.error('Validation failed for campaign creation:', parsed.error.format());
         return res.status(400).json({
           success: false,
           message: 'Validation failed',
@@ -17,7 +32,16 @@ export class CampaignController {
         });
       }
 
-      const campaign = await campaignService.createCampaign(userId, parsed.data);
+      let attachments: any[] = [];
+      if (req.files && Array.isArray(req.files)) {
+        attachments = req.files.map(f => ({
+          filename: f.originalname,
+          contentType: f.mimetype,
+          content: f.buffer
+        }));
+      }
+
+      const campaign = await campaignService.createCampaign(userId, { ...parsed.data, attachments });
       return res.status(201).json({ success: true, campaign });
     } catch (err) {
       logger.error({ err: err }, 'Create campaign error:');

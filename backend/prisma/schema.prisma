@@ -55,6 +55,7 @@ model Campaign {
   status             CampaignStatus @default(SCHEDULED)
   createdAt          DateTime       @default(now())
   updatedAt          DateTime       @updatedAt
+  attachments        Json?
   emails             Email[]
 
   @@index([userId])
@@ -79,6 +80,7 @@ model Email {
   messageId      String?
   failureReason  String?
   idempotencyKey String      @unique
+  attachments    Json?
   createdAt      DateTime    @default(now())
   updatedAt      DateTime    @updatedAt
 
