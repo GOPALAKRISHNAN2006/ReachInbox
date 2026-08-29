@@ -11,18 +11,19 @@ export const redisConfig = {
 
 export const getRedisConnection = () => {
   if (CONFIG.REDIS_URL) {
-    return new Redis(CONFIG.REDIS_URL, { maxRetriesPerRequest: null });
+    return new Redis(CONFIG.REDIS_URL, { maxRetriesPerRequest: null, family: 0 });
   }
-  return new Redis(redisConfig);
+  return new Redis({ ...redisConfig, family: 0 });
 };
 
 // Singleton client for standard rate-limiting / general cache operations
 export const redisClient = CONFIG.REDIS_URL 
-  ? new Redis(CONFIG.REDIS_URL)
+  ? new Redis(CONFIG.REDIS_URL, { family: 0 })
   : new Redis({
       host: CONFIG.REDIS_HOST,
       port: CONFIG.REDIS_PORT,
-      password: CONFIG.REDIS_PASSWORD || undefined
+      password: CONFIG.REDIS_PASSWORD || undefined,
+      family: 0
     });
 
 redisClient.on('connect', () => {
