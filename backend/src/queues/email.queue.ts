@@ -1,11 +1,11 @@
 import { Queue } from 'bullmq';
-import { redisConfig } from '../services/redis.service';
+import { getRedisConnection } from '../services/redis.service';
 import { logger } from '../utils/logger';
 
 export const EMAIL_QUEUE_NAME = 'email-scheduler';
 
 export const emailQueue = new Queue(EMAIL_QUEUE_NAME, {
-  connection: redisConfig,
+  connection: getRedisConnection(),
   defaultJobOptions: {
     removeOnComplete: {
       age: 3600 * 24 // Keep completed jobs for 24h

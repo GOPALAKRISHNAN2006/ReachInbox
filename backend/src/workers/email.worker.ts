@@ -1,5 +1,5 @@
 import { Worker, Job } from 'bullmq';
-import { redisConfig } from '../services/redis.service';
+import { getRedisConnection } from '../services/redis.service';
 import { EmailRepository } from '../repositories/email.repository';
 import { SenderRepository } from '../repositories/sender.repository';
 import { SlackConnectionRepository } from '../repositories/slack.repository';
@@ -159,7 +159,7 @@ export const initWorker = () => {
       }
     },
     {
-      connection: redisConfig,
+      connection: getRedisConnection(),
       concurrency: CONFIG.WORKER_CONCURRENCY
     }
   );
