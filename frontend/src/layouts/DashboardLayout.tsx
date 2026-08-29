@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Outlet, NavLink, useNavigate, useSearchParams } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { useAuth, useLogout } from '../hooks/useAuth';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import api from '../services/api';
@@ -118,6 +118,10 @@ export default function DashboardLayout() {
 
   if (isLoading) {
     return <div className="min-h-screen bg-white flex items-center justify-center">Loading...</div>;
+  }
+
+  if (!user) {
+    return <Navigate to="/login" replace />;
   }
 
   return (
