@@ -28,7 +28,7 @@ export default function Compose() {
   const [leads, setLeads] = useState<string[]>([]);
   const [manualLead, setManualLead] = useState('');
   const [isSchedulePopoverOpen, setIsSchedulePopoverOpen] = useState(false);
-  const [attachments, setAttachments] = useState<{name: string, size: string, url: string}[]>([]);
+  const [attachments, setAttachments] = useState<{name: string, size: string, url: string, file?: File}[]>([]);
 
   const toggleSchedulePopover = () => {
     if (!isSchedulePopoverOpen && !startTime) {
