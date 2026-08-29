@@ -34,6 +34,7 @@ app.use(session({
   saveUninitialized: false,
   cookie: {
     secure: CONFIG.NODE_ENV === 'production',
+    sameSite: CONFIG.NODE_ENV === 'production' ? 'none' : 'lax',
     httpOnly: true,
     maxAge: 24 * 60 * 60 * 1000 // 1 day
   }
