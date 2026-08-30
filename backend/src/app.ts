@@ -18,6 +18,7 @@ import { emailQueue } from './queues/email.queue';
 import { isAuthenticated } from './middleware/auth.middleware';
 
 export const app: Express = express();
+app.set('trust proxy', 1);
 
 // Security and utility middlewares
 app.use(helmet());
