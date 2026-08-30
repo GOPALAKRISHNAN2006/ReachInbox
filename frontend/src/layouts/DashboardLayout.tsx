@@ -64,7 +64,7 @@ export default function DashboardLayout() {
   });
 
   const handleSlackConnect = () => {
-    window.location.href = 'http://localhost:5001/integrations/slack/connect';
+    window.location.href = `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/integrations/slack/connect`;
   };
 
   const handleSlackDisconnect = async () => {
@@ -212,7 +212,7 @@ export default function DashboardLayout() {
             MONITORING
           </p>
           <a
-            href="http://localhost:5001/admin/queues"
+            href={`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/admin/queues`}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center justify-between px-3 py-2 text-sm font-medium rounded-lg text-gray-600 hover:bg-gray-50 transition-colors"

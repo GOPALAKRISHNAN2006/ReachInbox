@@ -170,7 +170,7 @@ export default function EmailDetail() {
             </h4>
             <div className="flex flex-wrap gap-4 select-none">
               {attachments.map((file: any, idx: number) => {
-                const fileUrl = `http://localhost:5001/${file.path.replace(/\\/g, '/')}`;
+                const fileUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:5001'}/${file.path.replace(/\\/g, '/')}`;
                 const isImage = file.mimetype?.startsWith('image/') || file.filename.match(/\.(jpeg|jpg|gif|png)$/i);
                 
                 return (
